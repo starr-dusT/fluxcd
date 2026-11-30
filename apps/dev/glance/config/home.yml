@@ -18,6 +18,7 @@
           units: imperial 
           hour-format: 24h
           location: Tehachapi, United States
+        - $include: sports.yml
         
     - size: full
       widgets:
@@ -45,4 +46,23 @@
 
     - size: small
       widgets:
-        - $include: sports.yml
+        - type: custom-api
+          title: Grafana Alerts
+          cache: 30s
+          url: ${GRAFANA_URL}/api/alertmanager/grafana/api/v2/alerts
+          method: GET
+          headers:
+            Authorization: Bearer ${GRAFANA_TOKEN}
+            Accept: application/json
+          template: |
+            <ul class="list list-gap-14 collapsible-container" data-collapse-after="5">
+              {{ range .JSON.Array "" }}
+                {{ if eq (.String "status.state") "active" }}
+                  <li>
+                    <span style="color: #e06c75;">
+                      {{ .String "labels.rulename" }}
+                    </span>
+                  </li>
+                {{ end }}
+              {{ end }}
+            </ul>
