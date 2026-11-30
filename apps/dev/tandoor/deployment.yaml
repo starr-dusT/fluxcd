@@ -62,6 +62,9 @@ spec:
           ports:
             - containerPort: 80
               protocol: TCP
+          volumeMounts:
+            - name: tandoor-volume
+              mountPath: /opt/recipes/mediafiles
           env:
             - name: TZ
               value: "America/Los_Angeles" 
