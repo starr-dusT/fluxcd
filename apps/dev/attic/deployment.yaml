@@ -1,0 +1,47 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: attic
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: attic
+  template:
+    metadata:
+      labels:
+        app: attic
+    spec:
+      containers:
+        - image: ghcr.io/zhaofengli/attic:12cbeca141f46e1ade76728bce8adc447f2166c6
+          name: attic
+          args:
+            - "-f"
+            - "/etc/attic/server.toml"
+            - "--mode"
+            - "monolithic"
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+          volumeMounts:
+            - name: attic-volume
+              mountPath: /var/lib/attic
+            - name: attic-config-volume
+              mountPath: /etc/attic
+          env:
+            - name: ATTIC_SERVER_TOKEN_RS256_SECRET_BASE64
+              valueFrom:
+                secretKeyRef:
+                  name: sops-apps-dev
+                  key: ATTIC_TOKEN_RS256_SECRET
+      volumes:
+        - name: attic-volume
+          persistentVolumeClaim:
+            claimName: attic-pvc
+        - name: attic-config-volume
+          configMap:
+            name: attic-config
+      restartPolicy: Always
+    strategy:
+      type: Recreate

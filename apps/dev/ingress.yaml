@@ -86,6 +86,12 @@ spec:
       services:
         - name: romm-service 
           port: 80
+
+    - match: Host(`attic.vortex-1.lan`)
+      kind: Rule
+      services:
+        - name: attic-service
+          port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
