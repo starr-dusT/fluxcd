@@ -43,6 +43,9 @@
             - title: Tandoor
               url: https://tandoor.tstarr.us
               icon: sh:tandoor-recipes
+            - title: Actual Budget
+              url: https://budget.tstarr.us
+              icon: sh:actual-budget
             - title: LC Mattermost
               url: https://lc.tstarr.us
               icon: sh:mattermost
@@ -176,6 +179,7 @@
             - coder/code-server
             - apache/guacamole-server
             - TandoorRecipes/recipes
+            - actualbudget/actual
             - qbittorrent/qbittorrent
             - nzbgetcom/nzbget
             - prowlarr/prowlarr
