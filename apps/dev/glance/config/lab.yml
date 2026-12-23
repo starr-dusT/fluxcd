@@ -44,7 +44,7 @@
               url: https://tandoor.tstarr.us
               icon: sh:tandoor-recipes
             - title: Actual Budget
-              url: https://budget.tstarr.us
+              url: https://budget.vortex-1.lan
               icon: sh:actual-budget
             - title: LC Mattermost
               url: https://lc.tstarr.us
