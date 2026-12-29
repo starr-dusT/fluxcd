@@ -1,0 +1,29 @@
+---
+# Let's Encrypt over DNS-01: nothing has to be reachable from the internet
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: letsencrypt
+spec:
+  acme:
+    server: https://acme-v02.api.letsencrypt.org/directory
+    privateKeySecretRef:
+      name: letsencrypt-account
+    solvers:
+      - dns01:
+          cloudflare:
+            # Needs Zone:Read and DNS:Edit on tstarr.us
+            apiTokenSecretRef:
+              name: sops-apps-dev
+              key: CLOUDFLARE-DDNS_TOKEN
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: budget-tls
+spec:
+  secretName: budget-tls
+  dnsNames:
+    - budget.tstarr.us
+  issuerRef:
+    name: letsencrypt

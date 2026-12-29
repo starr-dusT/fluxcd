@@ -17,6 +17,9 @@ spec:
     kind: GitRepository
     name: flux-system
   targetNamespace: "apps-dev"
+  # Certificate and Issuer need the cert-manager CRDs
+  dependsOn:
+    - name: infrastructure
   decryption:
     provider: sops
     secretRef:

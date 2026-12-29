@@ -97,12 +97,13 @@ spec:
   entryPoints:
     - websecure
   routes:
-    - match: Host(`budget.vortex-1.lan`)
+    - match: Host(`budget.tstarr.us`) || Host(`budget.vortex-1.lan`)
       kind: Rule
       services:
         - name: actual-service
           port: 80
-  tls: {}
+  tls:
+    secretName: budget-tls
 ---
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
